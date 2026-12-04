@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  --color-brand-green: #1C3E22;
+  --color-brand-green-dark: #142E19;
+  --color-brand-gold: #B88E4A;
+  --color-brand-gold-dark: #9A7234;
+  --color-surface-alabaster: #F5F5F5;
+  --color-surface-white: #FFFFFF;
+  --color-ink-primary: #1B1B1B;
+  --color-ink-secondary: #666666;
+  --color-border-subtle: #E6E6E6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface-white);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1C3E22;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature botanical confetti dot field for Hero background */
+.hero-pattern-bg {
+  background-color: #F5F5F5;
+  background-image:
+    radial-gradient(#DCDCDC 1.25px, transparent 1.25px),
+    radial-gradient(#E3E0D8 1px, transparent 1px);
+  background-size: 36px 36px, 24px 24px;
+  background-position: 0 0, 14px 10px;
+}
+
+/* Continuous hardware-accelerated marquee */
+@keyframes botanical-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: botanical-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-strip:hover .marquee-track,
+.marquee-strip:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Rotating seal animation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: slow-spin 18s linear infinite;
+}
+
+/* Hide scrollbars on horizontal filter strip while keeping keyboard/touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+  .spin-slow {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
